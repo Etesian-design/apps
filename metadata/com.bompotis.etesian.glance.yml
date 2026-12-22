@@ -1,0 +1,23 @@
+Categories:
+  - System
+  - Internet
+License: AGPL-3.0-only
+AuthorName: Etesian
+WebSite: https://github.com/Etesian-design/glance
+SourceCode: https://github.com/Etesian-design/glance
+IssueTracker: https://github.com/Etesian-design/glance/issues
+
+Name: Etesian Glance
+Summary: Search everything on the phone, with the news under it
+Description: |-
+  One screen: a search bar on top that finds everything on the phone, and the news under it.
+
+  Type a few letters and Glance looks everywhere at once, best matches first: apps, contacts, messages,
+  notifications of the last 30 days, settings, files, news and the web. The start of a name, the start of any word
+  or initials all match. Nothing typed leaves the phone unless web suggestions are switched on.
+
+  Under the search bar are today's stories from the sources you pick, and cards for the things you follow: a team,
+  a currency, the weather.
+
+  Glance can also ask an AI model. It is off until you add a backend: OpenAI, Anthropic, OpenRouter, Ollama,
+  Open WebUI, any OpenAI-compatible server, or a model that runs on the phone.

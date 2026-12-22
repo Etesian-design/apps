@@ -1,0 +1,6 @@
+# For tests/local.sh only: Glance's first key stands in for the app key, so the dry run has real releases to index.
+app_key_sha256: "202f323494f14538531f1675ece38c900a9d8e7902bca381c20f7847d8bf7804"
+keep: 3
+apps:
+  - package: com.bompotis.etesian.glance
+    github: Etesian-design/glance

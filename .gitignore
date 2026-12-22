@@ -1,0 +1,10 @@
+# Made by tools/build.py and fdroid update; only the sources are kept in git
+/repo/
+/archive/
+/tmp/
+/stats/
+/unsigned/
+/site/
+/keystore.p12
+/.cache/
+__pycache__/

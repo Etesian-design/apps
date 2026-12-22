@@ -1,0 +1,20 @@
+# The apps of the Etesian app repository and where their releases come from.
+#
+# Every APK must be signed by the Etesian app key (app_key_sha256, the SHA-256 of its certificate: the "Signer #1
+# certificate SHA-256 digest" that `apksigner verify --print-certs` prints for any Etesian app). An APK signed by
+# anything else stops the run, with one exception: releases signed by a key under retired_signers are left out and
+# said so. Those are Glance's releases up to v0.8.2, signed by Glance's first key before the app key existed; a phone
+# that has one updates to the first release that carries Android's key rotation to the app key.
+app_key_sha256: "REPLACE-WITH-THE-ETESIAN-APP-KEY-CERTIFICATE-SHA-256"
+retired_signers:
+  - 202f323494f14538531f1675ece38c900a9d8e7902bca381c20f7847d8bf7804   # Glance's first key (v0.4.0 to v0.8.2)
+
+# How many releases of each app stay in the repository (GitHub Pages holds 1 GB in all); an app can set its own.
+keep: 3
+
+# package: the app's id, also the name of its texts in metadata/<package>.yml (F-Droid's metadata format; icon and
+#          screenshots, if any, in metadata/<package>/en-US/).
+# github:  owner/repo whose releases hold the .apk (and its .apk.sha256, checked when there).
+apps:
+  - package: com.bompotis.etesian.glance
+    github: Etesian-design/glance
