@@ -1,0 +1,15 @@
+Categories:
+  - Phone & SMS
+License: AGPL-3.0-only
+AuthorName: Etesian
+WebSite: https://github.com/Etesian-design/contacts
+SourceCode: https://github.com/Etesian-design/contacts
+IssueTracker: https://github.com/Etesian-design/contacts/issues
+
+Name: Etesian Contacts
+Summary: Your contacts, with search and a fast scroll by letter
+Description: |-
+  The phone's own contacts, in a look inspired by the Nokia N9. Based on LineageOS Contacts.
+
+  Search and a fast scroll by letter; contact pages with calls, messages, mail and maps; groups and favourites; import
+  from vCard files and SIM cards, export and sharing; and a home screen widget with your favourites.

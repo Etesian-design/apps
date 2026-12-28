@@ -1,45 +1,45 @@
 # Etesian app repository
 
-The apps of [Etesian](https://github.com/Etesian-design), in one repository that the Etesian Store and any
-F-Droid client can read. Each app also installs on Android phones that don't run Etesian.
+The apps of [Etesian](https://github.com/Etesian-design) for F-Droid and Obtainium. They install on any Android phone,
+not only one that runs Etesian. If you use the [Etesian Store](https://github.com/Etesian-design/store), you need
+nothing from here: it has the apps from the start.
+
+**On your phone, open [etesian-design.github.io/apps](https://etesian-design.github.io/apps/)** and tap *Add to F-Droid*
+or *Add all to Obtainium*.
 
 | App | What it is |
 |---|---|
-| [Etesian Glance](https://github.com/Etesian-design/glance) | Search everything on the phone, with the news under it |
+| [Launcher](https://github.com/Etesian-design/launcher) | A home screen of swipes: Events, applications and your open apps |
+| [Glance](https://github.com/Etesian-design/glance) | Search everything on the phone, with the news under it |
+| [Messaging](https://github.com/Etesian-design/messaging) | Texts, chats and your own AI agents in one list |
+| [Contacts](https://github.com/Etesian-design/contacts) | Your contacts, with search and a fast scroll by letter |
+| [Calendar](https://github.com/Etesian-design/calendar) | Month, week, day and agenda, with reminders and widgets |
+| [Feeds](https://github.com/Etesian-design/feeds) | A reader for RSS and Atom feeds, with sync |
+| [Store](https://github.com/Etesian-design/store) | Apps from F-Droid repositories and GitHub releases |
+| [Browser](https://github.com/Etesian-design/browser) | A web browser based on Firefox for Android. Obtainium only: its files are too large for this repository |
+| [Cloud Companion](https://github.com/Phorepoc/cloud-companion) | The app for your own Cloud Companion server, by Phorepoc |
 
-More apps are listed here as they are released.
+## F-Droid
 
-## Add it to your phone
-
-Repository address:
+In F-Droid, or another F-Droid client: Settings, Repositories, the add button. The address is
 
 ```
 https://etesian-design.github.io/apps/repo
 ```
 
-Fingerprint of the repository's key (SHA-256):
+The client shows the fingerprint of the repository's key. Compare it with the one on
+[the page above](https://etesian-design.github.io/apps/). A client remembers it and refuses the repository if it ever
+changes.
 
-```
-(published here with the repository's first release)
-```
+- Every app is the APK from its own GitHub release, unchanged, and signed with the Etesian app key (Cloud Companion
+  with its own). An APK signed by anything else is never published.
+- The three newest releases of each app are kept, and new ones appear within about an hour.
 
-**Etesian Store**: Settings, Repositories, *Add a repository*. Enter the address and the fingerprint.
+## Obtainium
 
-**F-Droid, or another F-Droid client**: Settings, Repositories, the add button. Enter the address; the client shows
-the fingerprint for you to compare with the one above.
-
-The fingerprint is what tells your phone that the list of apps really comes from Etesian. A client remembers it and
-refuses the repository if it ever changes.
-
-## What you get from it
-
-- Every app here is the APK from that app's own GitHub release, unchanged, and signed with the Etesian app key.
-  An APK signed by anything else is never published.
-- The three newest releases of each app are kept.
-- New releases appear within about an hour.
-
-Glance's releases up to v0.8.2 were signed with an earlier key and are not listed. A phone that has one of them
-updates to a later release normally: Android accepts the change of key because the new releases carry its proof.
+*Add all to Obtainium* adds every app at once, and you choose which to install. You can also save
+[obtainium.json](https://etesian-design.github.io/apps/obtainium.json) and import it in Obtainium, under Import/Export.
+Updates come straight from each app's GitHub releases.
 
 ## Licence
 

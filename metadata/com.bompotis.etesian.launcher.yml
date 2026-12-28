@@ -1,0 +1,19 @@
+Categories:
+  - System
+  - Theming
+License: AGPL-3.0-only
+AuthorName: Etesian
+WebSite: https://github.com/Etesian-design/launcher
+SourceCode: https://github.com/Etesian-design/launcher
+IssueTracker: https://github.com/Etesian-design/launcher/issues
+
+Name: Etesian Launcher
+Summary: A home screen of swipes, inspired by the Nokia N9
+Description: |-
+  The home screen of Etesian: Events, Applications and your open apps side by side, in the order you like.
+
+  Events has your notifications, today's calendar and your feeds in one list, with the weather. Add views for widgets
+  (clocks, notes, music and more), for applications and folders you place yourself, and for Glance or Smartspacer.
+  Double taps, pinches and swipes open an application or run an action.
+
+  Some features need access that only a system app has. They are in the Etesian ROM and are not shown on other phones.

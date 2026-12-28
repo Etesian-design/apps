@@ -1,0 +1,14 @@
+Categories:
+  - Internet
+License: AGPL-3.0-only
+AuthorName: Phorepoc
+WebSite: https://github.com/Phorepoc/cloud-companion
+SourceCode: https://github.com/Phorepoc/cloud-companion
+IssueTracker: https://github.com/Phorepoc/cloud-companion/issues
+
+Name: Cloud Companion
+Summary: The app for your own Cloud Companion server
+Description: |-
+  Chats, texts, mail, contacts, calendar, files and the server's browser, from a Cloud Companion you run yourself.
+
+  You need a Cloud Companion server to use it. It is a Phorepoc project.

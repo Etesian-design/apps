@@ -5,6 +5,8 @@
                    without downloading: the workflow publishes only when it differs from the published one
   build.py fetch   downloads the newest releases of each app into repo/, each checked: its .sha256 when the release
                    has one, its package name, and its signer against the Etesian app key
+  build.py obtainium   prints obtainium.json: the apps that have a release, for Obtainium to follow on GitHub
+  build.py page    writes site/index.html, the page with the buttons that add the apps
   build.py check   after `fdroid update`: the signed index is there and lists exactly what was staged
 
 Every refusal stops the run: a repository is published whole or not at all.
@@ -12,6 +14,7 @@ Every refusal stops the run: a repository is published whole or not at all.
 import argparse
 import calendar
 import hashlib
+import html
 import json
 import os
 import pathlib
@@ -20,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 import yaml
@@ -51,6 +55,12 @@ def load(path):
         if a["package"] in seen:
             die(f"{path}: {a['package']} is listed twice")
         seen.add(a["package"])
+        a["repository"] = a.get("repository", True) is not False
+        a["signer"] = str(a.get("signer", key)).lower().replace(":", "")
+        if not HEX64.match(a["signer"]) or a["signer"] in c["retired_signers"]:
+            die(f"{path}: the signer of {a['package']} is not a SHA-256, or is a retired one")
+        if not a.get("name"):
+            die(f"{path}: {a['package']} needs a name")
         if not (ROOT / "metadata" / f"{a['package']}.yml").is_file():
             die(f"metadata/{a['package']}.yml is missing: an app is not listed without its texts")
         a["keep"] = int(a.get("keep", c.get("keep", 3)))
@@ -84,6 +94,9 @@ def releases(app):
         apks = [n for n in assets if n.endswith(".apk")]
         if not apks:
             continue
+        if not app["repository"]:
+            out.append({"tag": r["tag_name"], "published": r["published_at"]})
+            continue
         if len(apks) > 1:
             die(f"{app['github']} {r['tag_name']} has more than one .apk: {sorted(apks)}")
         apk = assets[apks[0]]
@@ -111,10 +124,11 @@ def signer(apk):
     out = subprocess.run([tool("apksigner"), "verify", "--print-certs", str(apk)], capture_output=True, text=True)
     if out.returncode != 0:
         die(f"{apk.name} does not verify: {out.stderr.strip() or out.stdout.strip()}")
-    found = re.findall(r"^Signer #(\d+) certificate SHA-256 digest: ([0-9a-f]{64})$", out.stdout, re.M)
+    # "Signer #1 certificate …" up to build-tools 36, "V3.0 Signer: certificate …" from 37
+    found = set(re.findall(r"^(?:Signer #\d+|V[\d.]+ Signer[^:]*:?) certificate SHA-256 digest: ([0-9a-f]{64})$", out.stdout, re.M))
     if len(found) != 1:
         die(f"{apk.name} has {len(found)} signers; exactly one is accepted")
-    return found[0][1]
+    return found.pop()
 
 
 def package(apk):
@@ -146,6 +160,9 @@ def cmd_state(c, _):
     for d in ("metadata", "tools"):
         tree_hash(h, ROOT / d)
     for a in c["apps"]:
+        if not a["repository"]:  # only whether there is a release counts, for obtainium.json
+            h.update(json.dumps([a["package"], bool(releases(a))]).encode())
+            continue
         for r in releases(a)[:a["keep"] + 5]:
             h.update(json.dumps([a["package"], r["tag"], r["name"], r["size"], r["updated"]]).encode())
     print(h.hexdigest())
@@ -160,6 +177,8 @@ def cmd_fetch(c, args):
     cache.mkdir(exist_ok=True)
     staged, names = [], set()
     for a in c["apps"]:
+        if not a["repository"]:
+            continue
         kept = 0
         for r in releases(a):
             if kept == a["keep"]:
@@ -182,8 +201,8 @@ def cmd_fetch(c, args):
                 # Releases are read newest first and a key is retired once: everything older is signed by it too.
                 print(f"left out: {a['package']} {r['tag']} and older, signed by a retired key ({who[:16]}…)")
                 break
-            if who != c["app_key_sha256"]:
-                die(f"{a['github']} {r['tag']}: {r['name']} is signed by {who}, not by the Etesian app key")
+            if who != a["signer"]:
+                die(f"{a['github']} {r['tag']}: {r['name']} is signed by {who}, not by {a['signer']}")
             pkg = package(f)
             if pkg != a["package"]:
                 die(f"{a['github']} {r['tag']}: {r['name']} is {pkg}, not {a['package']}")
@@ -204,6 +223,49 @@ def cmd_fetch(c, args):
         if p.stat().st_size > 95 * 1024 * 1024:
             die(f"{p.name} is over 95 MB: GitHub Pages takes no file over 100 MB")
     (ROOT / ".cache" / "staged.json").write_text(json.dumps(staged, indent=1))
+
+
+def cmd_obtainium(c, _):
+    print(json.dumps(obtainium(c), indent=1))
+
+
+def obtainium(c):
+    """The format of Obtainium's own export: it fills in all that is not said here when it first looks at an app."""
+    apps = []
+    for a in c["apps"]:
+        if not releases(a):
+            continue
+        settings = {"includePrereleases": False}
+        if a.get("apk_filter"):
+            settings["autoApkFilterByArch"] = True
+        apps.append({"id": a["package"], "url": f"https://github.com/{a['github']}", "author": a["github"].split("/")[0],
+                     "name": a["name"], "additionalSettings": json.dumps(settings)})
+    return {"apps": apps}
+
+
+def cmd_page(c, args):
+    """index.html with the apps that can be had now, and the address, the key and the links of the two buttons."""
+    if not HEX64.match(args.fingerprint):
+        die("page needs --fingerprint, the SHA-256 of the repository key")
+    repo = yaml.safe_load((ROOT / "config.yml").read_text())["repo_url"]
+    listed, rows = obtainium(c)["apps"], []
+    for a in listed:
+        meta = ROOT / "metadata" / f"{a['id']}.yml"
+        text = yaml.safe_load(meta.read_text())["Summary"]
+        where = "" if next(x for x in c["apps"] if x["package"] == a["id"])["repository"] else " Obtainium only: too large for the F-Droid repository."
+        rows.append(f'<li><img src="icons/{a["id"]}.png" alt=""><span><b><a href="{a["url"]}">{html.escape(a["name"])}</a></b>'
+                    f'<small>{html.escape(text)}.{where}</small></span></li>')
+    packed = json.dumps(listed, separators=(",", ":"))
+    page = (ROOT / "index.html").read_text()
+    for name, value in {"REPO": repo, "FINGERPRINT": args.fingerprint, "APPS": "\n".join(rows),
+                        "FDROID": f"https://fdroid.link/#{repo}?fingerprint={args.fingerprint}",
+                        "OBTAINIUM": "obtainium://apps/" + urllib.parse.quote(packed, safe="")}.items():
+        page = page.replace("{{%s}}" % name, value)
+    site = ROOT / "site"
+    (site / "icons").mkdir(parents=True, exist_ok=True)
+    for a in listed:
+        shutil.copyfile(ROOT / "metadata" / a["id"] / "en-US" / "icon.png", site / "icons" / f"{a['id']}.png")
+    (site / "index.html").write_text(page)
 
 
 def cmd_check(c, args):
@@ -232,7 +294,8 @@ def cmd_check(c, args):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["state", "fetch", "check"])
+    ap.add_argument("command", choices=["state", "fetch", "obtainium", "page", "check"])
     ap.add_argument("--config", default=str(ROOT / "apps.yml"))
+    ap.add_argument("--fingerprint", default="", help="the repository key's SHA-256, for page")
     args = ap.parse_args()
-    {"state": cmd_state, "fetch": cmd_fetch, "check": cmd_check}[args.command](load(args.config), args)
+    {"state": cmd_state, "fetch": cmd_fetch, "obtainium": cmd_obtainium, "page": cmd_page, "check": cmd_check}[args.command](load(args.config), args)

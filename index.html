@@ -2,9 +2,46 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Etesian app repository</title>
-<h1>Etesian app repository</h1>
-<p>The apps of Etesian, for the Etesian Store and any F-Droid client.</p>
-<p>Repository address: <code>https://etesian-design.github.io/apps/repo</code></p>
-<p>How to add it, and the fingerprint to check: <a href="https://github.com/Etesian-design/apps#readme">github.com/Etesian-design/apps</a></p>
+<meta name="color-scheme" content="light dark">
+<title>Etesian apps for F-Droid and Obtainium</title>
+<!-- A template: tools/build.py page fills in what stands between two braces. -->
+<style>
+  :root { --page: #e6e6e6; --card: #f4f4f4; --text: #191919; --soft: #5e5e5e; --rule: #d0d0d0; --blue: #1470bd; }
+  @media (prefers-color-scheme: dark) { :root { --page: #000; --card: #161616; --text: #fff; --soft: #b0b0b0; --rule: #333; --blue: #5aa9f0; } }
+  body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-weight: 300; font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  p { margin: 8px 0; } a { color: var(--blue); } .soft, small { color: var(--soft); }
+  .button { display: block; box-sizing: border-box; margin: 14px 0; padding: 13px 20px; border-radius: 14px; background: #1470bd; color: #fff; text-align: center; text-decoration: none; font-weight: 600; }
+  code { display: block; padding: 10px 14px; border-radius: 12px; background: var(--card); overflow-wrap: anywhere; font-size: 14px; user-select: all; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rule); }
+  li img { width: 48px; height: 48px; } li b, li small { display: block; }
+</style>
+<main>
+<h1>Etesian apps</h1>
+<p class="soft">Add them to F-Droid or Obtainium once, and get their updates from there.</p>
+
+<h2>F-Droid</h2>
+<p>Open this page on your phone and tap the button. It works with F-Droid and other F-Droid clients.</p>
+<a class="button" href="{{FDROID}}">Add to F-Droid</a>
+<p>Or add the repository by hand. Address and fingerprint:</p>
+<code>{{REPO}}</code>
+<p></p>
+<code>{{FINGERPRINT}}</code>
+
+<h2>Obtainium</h2>
+<p>Adds every app at once; you choose which to install. The updates come straight from each app's GitHub releases.</p>
+<a class="button" href="{{OBTAINIUM}}">Add all to Obtainium</a>
+<p>If the button does nothing, save <a href="obtainium.json" download>obtainium.json</a> and open it in Obtainium with
+Import/Export, Obtainium import.</p>
+
+<h2>The apps</h2>
+<ul>
+{{APPS}}
+</ul>
+<p><small>Use one way for each app. <a href="https://github.com/Etesian-design/apps">How this is made</a> ·
+<a href="https://etesian-design.com">etesian-design.com</a></small></p>
+</main>
 </html>

@@ -1,0 +1,15 @@
+Categories:
+  - System
+License: AGPL-3.0-only
+AuthorName: Etesian
+WebSite: https://github.com/Etesian-design/store
+SourceCode: https://github.com/Etesian-design/store
+IssueTracker: https://github.com/Etesian-design/store/issues
+
+Name: Etesian Store
+Summary: Apps from F-Droid repositories and GitHub releases
+Description: |-
+  Installs and updates apps from F-Droid-format repositories and straight from GitHub releases. Etesian's own apps and
+  F-Droid are there from the start, and you can add others.
+
+  On other phones than Etesian's, Android asks you to confirm each new app and each removal.

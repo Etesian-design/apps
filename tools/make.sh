@@ -20,7 +20,9 @@ python3 tools/build.py check --config "$CONFIG"
 
 rm -rf site; mkdir site
 cp -r repo site/repo
-cp index.html site/
+FINGERPRINT="$(keytool -list -keystore keystore.p12 -storetype PKCS12 -storepass:env REPO_KEYSTORE_PASS -alias repo | sed -n 's/.*SHA-256[^:]*: *//p' | tr -d ':' | tr 'A-F' 'a-f')"
+python3 tools/build.py obtainium --config "$CONFIG" > site/obtainium.json
+python3 tools/build.py page --config "$CONFIG" --fingerprint "$FINGERPRINT"
 printf '%s\n' "$STATE" > site/state.txt
-echo "repository key SHA-256: $(keytool -list -keystore keystore.p12 -storetype PKCS12 -storepass:env REPO_KEYSTORE_PASS -alias repo | sed -n 's/.*SHA-256[^:]*: *//p' | tr -d ':')"
+echo "repository key SHA-256: $FINGERPRINT"
 du -sh site | cut -f1

@@ -1,0 +1,16 @@
+Categories:
+  - Writing
+License: GPL-3.0-only
+AuthorName: Etesian
+WebSite: https://github.com/Etesian-design/keyboard
+SourceCode: https://github.com/Etesian-design/keyboard
+IssueTracker: https://github.com/Etesian-design/keyboard/issues
+
+Name: Etesian Keyboard
+Summary: A keyboard with the Nokia N9's keys and many themes
+Description: |-
+  The Nokia N9's keys, lit from above, and eighteen other themes: light, dark, AMOLED black, glass and live ones.
+  Based on HeliBoard; not made or supported by the HeliBoard project.
+
+  Many languages with word suggestions, a clipboard history with pinned clips, emoji, number pad, one-handed and split
+  keyboard. It has no internet permission: what you type stays on the phone.

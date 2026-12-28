@@ -1,20 +1,39 @@
-# The apps of the Etesian app repository and where their releases come from.
+# The Etesian apps and where their releases come from. Two things are made from this list: the F-Droid repository, and
+# obtainium.json, which adds the same apps to Obtainium from their own GitHub releases.
 #
-# Every APK must be signed by the Etesian app key (app_key_sha256, the SHA-256 of its certificate: the "Signer #1
-# certificate SHA-256 digest" that `apksigner verify --print-certs` prints for any Etesian app). An APK signed by
+# Every APK in the repository must be signed by the Etesian app key (app_key_sha256, the SHA-256 of its certificate, as
+# `apksigner verify --print-certs` prints it), or by the key an app names as its own (signer). An APK signed by
 # anything else stops the run, with one exception: releases signed by a key under retired_signers are left out and
 # said so. Those are Glance's releases up to v0.8.2, signed by Glance's first key before the app key existed; a phone
 # that has one updates to the first release that carries Android's key rotation to the app key.
-app_key_sha256: "REPLACE-WITH-THE-ETESIAN-APP-KEY-CERTIFICATE-SHA-256"
+app_key_sha256: "453e811790839e7d4f2dfbc17b645ebfe186e1ac2a8c8c9aff5659b2b601ee30"
 retired_signers:
   - 202f323494f14538531f1675ece38c900a9d8e7902bca381c20f7847d8bf7804   # Glance's first key (v0.4.0 to v0.8.2)
 
 # How many releases of each app stay in the repository (GitHub Pages holds 1 GB in all); an app can set its own.
 keep: 3
 
-# package: the app's id, also the name of its texts in metadata/<package>.yml (F-Droid's metadata format; icon and
-#          screenshots, if any, in metadata/<package>/en-US/).
-# github:  owner/repo whose releases hold the .apk (and its .apk.sha256, checked when there).
+# package:    the app's id, also the name of its texts in metadata/<package>.yml (F-Droid's metadata format; icon and
+#             screenshots, if any, in metadata/<package>/en-US/).
+# github:     owner/repo whose releases hold the .apk (and its .apk.sha256, checked when there).
+# name:       what Obtainium calls it.
+# signer:     the app's own key, when it is not the Etesian app key.
+# repository: false keeps an app out of the F-Droid repository; it is then only in obtainium.json.
+# apk_filter: for an app with an APK per kind of processor: true lets Obtainium pick the phone's.
+#
+# An app without a release yet is left out of both, and joins them with its first one.
 apps:
-  - package: com.bompotis.etesian.glance
-    github: Etesian-design/glance
+  - {package: com.bompotis.etesian.launcher, github: Etesian-design/launcher, name: Etesian Launcher}
+  - {package: com.bompotis.etesian.glance, github: Etesian-design/glance, name: Etesian Glance}
+  - {package: com.bompotis.etesian.messaging, github: Etesian-design/messaging, name: Etesian Messaging}
+  - {package: com.bompotis.etesian.contacts, github: Etesian-design/contacts, name: Etesian Contacts}
+  - {package: com.bompotis.etesian.calendar, github: Etesian-design/calendar, name: Etesian Calendar}
+  - {package: com.bompotis.etesian.feeds, github: Etesian-design/feeds, name: Etesian Feeds}
+  - {package: com.bompotis.etesian.keyboard, github: Etesian-design/keyboard, name: Etesian Keyboard}
+  - {package: com.bompotis.etesian.store, github: Etesian-design/store, name: Etesian Store}
+  - package: com.bompotis.cloudcompanion
+    github: Phorepoc/cloud-companion
+    name: Cloud Companion
+    signer: 856d41c1203267412dc716ff275cb929331521bccdf7bedf464da950177dc34b
+  # 135 MB and more for each kind of processor: GitHub Pages takes no file over 100 MB
+  - {package: com.bompotis.etesian.browser, github: Etesian-design/browser, name: Etesian Browser, repository: false, apk_filter: true}

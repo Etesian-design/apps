@@ -1,0 +1,17 @@
+Categories:
+  - Reading
+  - Internet
+License: AGPL-3.0-only
+AuthorName: Etesian
+WebSite: https://github.com/Etesian-design/feeds
+SourceCode: https://github.com/Etesian-design/feeds
+IssueTracker: https://github.com/Etesian-design/feeds/issues
+
+Name: Etesian Feeds
+Summary: A reader for RSS and Atom feeds, with sync
+Description: |-
+  Add a feed's address or a website's, import an OPML file, or search about 60,000 feeds by name or topic.
+
+  A post opens on a plain page, and its readable version stays on the phone for reading offline. Keep your feeds in step
+  with FreshRSS, Nextcloud News, Tiny Tiny RSS or Cloud Companion, and save articles to Linkwarden. A widget shows the
+  latest posts.

@@ -1,0 +1,17 @@
+Categories:
+  - Phone & SMS
+  - Internet
+License: AGPL-3.0-only
+AuthorName: Etesian
+WebSite: https://github.com/Etesian-design/messaging
+SourceCode: https://github.com/Etesian-design/messaging
+IssueTracker: https://github.com/Etesian-design/messaging/issues
+
+Name: Etesian Messaging
+Summary: Texts, chats and your own AI agents in one list
+Description: |-
+  Texts and MMS, XMPP and IRC chats, and AI agents, in one list of conversations. Based on LineageOS Messaging.
+
+  An agent is a contact: it has a name, a picture and something it is for. It runs on the AI service you choose, on your
+  own server, or on the phone with nothing sent anywhere. You decide for each app and each model what it may read, and
+  nothing is sent anywhere before you write to an agent.
