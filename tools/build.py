@@ -84,10 +84,19 @@ def get(url, binary=False):
             time.sleep(attempt * 10)
 
 
-def releases(app):
+def listing(app, fresh):
+    """GitHub's list of the app's releases. state asks for it, and the later steps of the same run read what it got."""
+    kept = ROOT / ".cache" / "releases" / f"{app['package']}.json"
+    if fresh or not kept.is_file():
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        kept.write_bytes(get(f"{API}/repos/{app['github']}/releases?per_page=30"))
+    return json.loads(kept.read_text())
+
+
+def releases(app, fresh=False):
     """The app's published releases that hold an APK, newest first."""
     out = []
-    for r in json.loads(get(f"{API}/repos/{app['github']}/releases?per_page=30")):
+    for r in listing(app, fresh):
         if r.get("draft") or r.get("prerelease"):
             continue
         assets = {a["name"]: a for a in r.get("assets", [])}
@@ -161,9 +170,9 @@ def cmd_state(c, _):
         tree_hash(h, ROOT / d)
     for a in c["apps"]:
         if not a["repository"]:  # only whether there is a release counts, for obtainium.json
-            h.update(json.dumps([a["package"], bool(releases(a))]).encode())
+            h.update(json.dumps([a["package"], bool(releases(a, fresh=True))]).encode())
             continue
-        for r in releases(a)[:a["keep"] + 5]:
+        for r in releases(a, fresh=True)[:a["keep"] + 5]:
             h.update(json.dumps([a["package"], r["tag"], r["name"], r["size"], r["updated"]]).encode())
     print(h.hexdigest())
 
